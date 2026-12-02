@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_core/firebase_core.dart';
 
+import 'firebase_options.dart';
 import 'login_screen.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  runApp(const StudentApp());
+}
 
 class StudentApp extends StatelessWidget {
   const StudentApp({super.key});
@@ -17,8 +27,4 @@ class StudentApp extends StatelessWidget {
       home: const LoginScreen(),
     );
   }
-}
-
-void main() {
-  runApp(const StudentApp());
 }

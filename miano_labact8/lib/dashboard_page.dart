@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'student_crud_page.dart';
+
 class DashboardPage extends StatelessWidget {
   final String username;
 
@@ -12,22 +14,36 @@ class DashboardPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(24),
         children: [
-          const Icon(Icons.dashboard, size: 80, color: Colors.indigo),
-          const SizedBox(height: 16),
+          Icon(Icons.dashboard, size: 80, color: Colors.indigo),
+          SizedBox(height: 20),
+
+          ElevatedButton.icon(
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const StudentCrudPage(),
+                ),
+              );
+            },
+            icon: const Icon(Icons.storage),
+            label: const Text('Manage Student Records'),
+          ),
+
+          SizedBox(height: 16),
 
           Text(
             'Welcome, $username!',
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
           ),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
 
-          const Text(
+          Text(
             'Explore your student application using '
             'the navigation bar below.',
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24),
 
           const Card(
             child: Column(
